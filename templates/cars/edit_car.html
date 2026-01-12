@@ -1,0 +1,49 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="container">
+  <h1>{{ title }}</h1>
+  <hr>
+
+  <div class="card">
+    <div class="card-header bg-warning text-white">
+      <h3>แก้ไขข้อมูลรถยนต์</h3>
+    </div>
+
+    
+      <div class="card-body">
+        <form action="/car/{{ car.id }}/edit" method="post">
+
+          <div class="mb-3">
+          <label for="id" class="form-label">ID</label>
+          <input disabled type="text" class="form-control" id="id" name="id" value="{{ car.id }}" readonly>
+        </div>
+        <div class="mb-3">
+          <label for="brand" class="form-label">Brand</label>
+          <input type="text" class="form-control" id="brand" name="brand" value="{{ car.brand }}">
+        </div>
+
+        <div class="mb-3">
+          <label for="model" class="form-label">Model</label>
+          <input type="text" class="form-control" id="model" name="model" value="{{ car.model }}">
+        </div>
+
+        <div class="mb-3">
+          <label for="year" class="form-label">Year</label>
+          <input type="text" class="form-control" id="year" name="year" value="{{ car.year }}">
+        </div>
+
+        <div class="mb-3">
+          <label for="price" class="form-label">Price</label>
+          <input type="text" class="form-control" id="price" name="price" value="{{ car.price }}">
+        </div>
+
+        <button type="submit" class="btn btn-warning">
+          <i class="bi bi-pencil-fill"></i> Update
+        </button>
+
+      </form>
+    </div>
+    </div>  
+</div>
+{% endblock %}
